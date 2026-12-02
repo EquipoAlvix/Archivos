@@ -1,3 +1,5 @@
+// sirve registrar nuevos alumnos, verifica que su número de control no esté registrado antes, guarda sus datos en el almacenamiento local y los devuelve a la página de inicio para que puedan iniciar sesion.
+
 const formularioRegistro = document.getElementById("formulario");
 
 formularioRegistro.addEventListener("submit", function(event) {
