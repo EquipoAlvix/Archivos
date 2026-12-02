@@ -1,3 +1,6 @@
+// Aqui vemos los libros disponibles en la página, sus nombres, imágenes y precios, tenemos el carrito de compras, vemos precio total, podemos buscar libros,vaciar el carrito y volver al inicio.
+
+
 let libros = [
     {
         nombre: "Temas selectos de Matematicas 2",
