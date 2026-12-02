@@ -1,3 +1,5 @@
+// Aqui valida el inicio de sesión del alumno que ingreso, verifica su número de control y contraseña, despues guarda sus datos de acceso y permitirle entrar a la tienda de libros.
+
 const formulario = document.getElementById("loginForm");
 formulario.addEventListener("submit", function(event) {
     event.preventDefault();
