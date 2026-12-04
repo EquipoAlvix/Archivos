@@ -1,120 +1,117 @@
 // Aqui vemos los libros disponibles en la página, sus nombres, imágenes y precios, tenemos el carrito de compras, vemos precio total, podemos buscar libros,vaciar el carrito y volver al inicio.
-
-
-let libros = [
+let books = [
     {
-        nombre: "Temas selectos de Matematicas 2",
-        precio: 260,
-        imagen: "https://www.libcientifica.com/imagenes/9789709/978970966310.GIF"
+        name: "Selected Mathematics Topics 2",
+        price: 260,
+        image: "https://www.libcientifica.com/imagenes/9789709/978970966310.GIF"
     },
     {
-        nombre: "La energia en los procesos de la vida diaria",
-        precio: 260,
-        imagen: "https://www.libcientifica.com/imagenes/9786076/978607632753.GIF"
+        name: "Energy in Everyday Life Processes",
+        price: 260,
+        image: "https://www.libcientifica.com/imagenes/9786076/978607632753.GIF"
     },
     {
-        nombre: "Boarrding pass 5",
-        precio: 220,
-        imagen: "https://imgv2-2-f.scribdassets.com/img/document/978730508/original/c6c71895eb/1?v=1"
-    },
-   
-    {
-        nombre: "Aplicaciones de la administracion",
-        precio: 260,
-        imagen: "https://tse2.mm.bing.net/th/id/OIP.x7ZoCUl9rZ-IJBONu3z6FQHaJQ?r=0&pid=Api&h=220&P=0"
+        name: "Boarding Pass 5",
+        price: 220,
+        image: "https://imgv2-2-f.scribdassets.com/img/document/978730508/original/c6c71895eb/1?v=1"
     },
     {
-        nombre: "Conciencia historica 2",
-        precio: 260,
-        imagen: "https://imgv2-2-f.scribdassets.com/img/document/940298544/original/24155cd5d4/1?v=1"
+        name: "Administration Applications",
+        price: 260,
+        image: "https://tse2.mm.bing.net/th/id/OIP.x7ZoCUl9rZ-IJBONu3z6FQHaJQ?r=0&pid=Api&h=220&P=0"
+    },
+    {
+        name: "Historical Awareness 2",
+        price: 260,
+        image: "https://imgv2-2-f.scribdassets.com/img/document/940298544/original/24155cd5d4/1?v=1"
     }
 ];
 
-let carrito = [];
+let cart = [];
 
-function mostrarLibros(lista) {
+function displayBooks(list) {
 
-    let contenido = "";
+    let content = "";
 
-    for (let i = 0; i < lista.length; i++) {
+    for (let i = 0; i < list.length; i++) {
 
-        contenido += `
+        content += `
             <div class="libro">
 
-                <img src="${lista[i].imagen}" alt="${lista[i].nombre}">
+                <img src="${list[i].image}" alt="${list[i].name}">
 
-                <h3>${lista[i].nombre}</h3>
+                <h3>${list[i].name}</h3>
 
-                <p>$${lista[i].precio}.00</p>
+                <p>$${list[i].price}.00</p>
 
-                <button onclick="agregar(${libros.indexOf(lista[i])})">
-                    Agregar al carrito
+                <button onclick="addToCart(${books.indexOf(list[i])})">
+                    Add to Cart
                 </button>
 
             </div>
         `;
     }
 
-    document.getElementById("libros").innerHTML = contenido;
+    document.getElementById("libros").innerHTML = content;
 }
 
-function agregar(numero) {
+function addToCart(number) {
 
-    carrito.push(libros[numero]);
+    cart.push(books[number]);
 
-    mostrarCarrito();
+    displayCart();
 
 }
 
-function mostrarCarrito() {
+function displayCart() {
 
-    let contenido = "";
+    let content = "";
     let total = 0;
 
-    for (let i = 0; i < carrito.length; i++) {
+    for (let i = 0; i < cart.length; i++) {
 
-        contenido += "<p>" + carrito[i].nombre +
-        " - $" + carrito[i].precio + "</p>";
+        content += "<p>" + cart[i].name +
+        " - $" + cart[i].price + "</p>";
 
-        total += carrito[i].precio;
+        total += cart[i].price;
     }
 
-    if (carrito.length == 0) {
-        contenido = "Tu carrito está vacío.";
+    if (cart.length == 0) {
+        content = "Your shopping cart is empty.";
     }
 
-    document.getElementById("carrito").innerHTML = contenido;
+    document.getElementById("carrito").innerHTML = content;
 
     document.getElementById("total").innerHTML =
     "Total: $" + total + ".00";
 
 }
 
-function buscar() {
+function searchBooks() {
 
-    let texto = document.getElementById("buscador").value.toLowerCase();
+    let text = document.getElementById("buscador").value.toLowerCase();
 
-    let resultado = libros.filter(function(libro) {
-        return libro.nombre.toLowerCase().includes(texto);
+    let result = books.filter(function(book) {
+        return book.name.toLowerCase().includes(text);
     });
 
-    mostrarLibros(resultado);
+    displayBooks(result);
 
 }
 
-function vaciarCarrito() {
+function emptyCart() {
 
-    carrito = [];
+    cart = [];
 
-    mostrarCarrito();
+    displayCart();
 
 }
 
-function regresar() {
+function goBack() {
 
     window.location.href = "inicio.html";
 
 }
 
-mostrarLibros(libros);
-mostrarCarrito();
+displayBooks(books);
+displayCart();
