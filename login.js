@@ -13,7 +13,7 @@ formulario.addEventListener("submit", function(event) {
         usuario.password === password
     );
     if (usuarioEncontrado) {
-        alert("¡Bienvenido, " + usuarioEncontrado.nombre + "!");
+        alert("Welcome, " + usuarioEncontrado.nombre + "!");
         sessionStorage.setItem(
             "usuarioActivo",
             usuarioEncontrado.control
@@ -21,6 +21,6 @@ formulario.addEventListener("submit", function(event) {
         window.location.href = "inicio.html";
     } else {
 
-        alert("Número de control o contraseña incorrectos.");
+        alert("Incorrect student ID number or password.");
     }
 });
