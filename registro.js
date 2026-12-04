@@ -1,7 +1,5 @@
 // sirve registrar nuevos alumnos, verifica que su número de control no esté registrado antes, guarda sus datos en el almacenamiento local y los devuelve a la página de inicio para que puedan iniciar sesion.
 
-<!-- Here the registration and login form is displayed, allowing the student to enter their information to access the bookstore and create a new account. -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
